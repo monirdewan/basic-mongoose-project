@@ -1,12 +1,16 @@
 const express = require("express")
 const connectDB = require('./db');
 
+const user = require('./routes/users')
+
 const app = express();
 
 const PORT = 3000;
 app.use(express.json())
 //connect to database
 connectDB()
+
+app.use('/api',user)
 
 
 app.get('/', (req, res)=>{
